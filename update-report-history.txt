@@ -2214,3 +2214,36 @@ lun 16 nov 2026, 14:04:20, CET --- ghcr.io/neomediatech/rspamd:3.9 --- Update re
 lun 16 nov 2026, 14:05:17, CET --- ghcr.io/neomediatech/rspamd:3.10 --- Update required: ✅ false
 lun 16 nov 2026, 14:06:07, CET --- ghcr.io/neomediatech/rspamd:3.12 --- Update required: ✅ false
 lun 16 nov 2026, 14:04:34, CET --- ghcr.io/neomediatech/self-hosted-runner:latest --- Update required: ✅ false
+lun 23 nov 2026, 16:10:46, CET --- ghcr.io/neomediatech/bind9:latest --- Update required: 🔁 true --- image source neomediatech/bind9
+lun 23 nov 2026, 16:09:31, CET --- ghcr.io/neomediatech/caddy:2.9 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:31, CET --- ghcr.io/neomediatech/caddy:latest --- Update required: 🔁 true --- image source neomediatech/caddy
+lun 23 nov 2026, 16:09:46, CET --- ghcr.io/neomediatech/caddy:latest-extra --- Update required: 🔁 true --- image source neomediatech/caddy
+lun 23 nov 2026, 16:09:56, CET --- ghcr.io/neomediatech/caddy:2.11 --- Update required: 🔁 true --- image source neomediatech/caddy
+lun 23 nov 2026, 16:09:57, CET --- ghcr.io/neomediatech/caddy:2.10-extra --- Update required: ✅ false
+lun 23 nov 2026, 16:09:57, CET --- ghcr.io/neomediatech/caddy:2.10 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:57, CET --- ghcr.io/neomediatech/caddy:2.8-extra --- Update required: ✅ false
+lun 23 nov 2026, 16:10:21, CET --- ghcr.io/neomediatech/caddy:2.8 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:41, CET --- ghcr.io/neomediatech/cron:latest --- Update required: ✅ false
+lun 23 nov 2026, 16:10:46, CET --- ghcr.io/neomediatech/dovecot:2.3 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:59, CET --- ghcr.io/neomediatech/dovecot:latest --- Update required: ✅ false
+lun 23 nov 2026, 16:11:08, CET --- ghcr.io/neomediatech/dovecot:2.4 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:42, CET --- ghcr.io/neomediatech/exim:4.95 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:42, CET --- ghcr.io/neomediatech/exim:4.96-from-source --- Update required: ✅ false
+lun 23 nov 2026, 16:09:42, CET --- ghcr.io/neomediatech/exim:4.96 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:42, CET --- ghcr.io/neomediatech/exim:rolling --- Update required: 🔁 true --- image source neomediatech/exim
+lun 23 nov 2026, 16:10:05, CET --- ghcr.io/neomediatech/exim:4.97 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:08, CET --- ghcr.io/neomediatech/exim:4.97-from-source --- Update required: ✅ false
+lun 23 nov 2026, 16:10:21, CET --- ghcr.io/neomediatech/exim:4.93-from-source --- Update required: ✅ false
+lun 23 nov 2026, 16:10:21, CET --- ghcr.io/neomediatech/exim:latest --- Update required: ✅ false
+lun 23 nov 2026, 16:10:33, CET --- ghcr.io/neomediatech/exim:4.93 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:18, CET --- ghcr.io/neomediatech/roundcube:1.5.x-fpm --- Update required: ❓ unknown --- image source neomediatech/roundcube
+lun 23 nov 2026, 16:10:37, CET --- ghcr.io/neomediatech/roundcube:1.5.x-apache --- Update required: ❓ unknown --- image source neomediatech/roundcube
+lun 23 nov 2026, 16:09:41, CET --- ghcr.io/neomediatech/rspamd:3.10 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:42, CET --- ghcr.io/neomediatech/rspamd:3.11 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:42, CET --- ghcr.io/neomediatech/rspamd:4.0 --- Update required: ✅ false
+lun 23 nov 2026, 16:09:50, CET --- ghcr.io/neomediatech/rspamd:3.14 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:03, CET --- ghcr.io/neomediatech/rspamd:latest --- Update required: 🔁 true --- image source neomediatech/rspamd
+lun 23 nov 2026, 16:10:05, CET --- ghcr.io/neomediatech/rspamd:4.1 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:22, CET --- ghcr.io/neomediatech/rspamd:3.9 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:42, CET --- ghcr.io/neomediatech/rspamd:3.12 --- Update required: ✅ false
+lun 23 nov 2026, 16:10:20, CET --- ghcr.io/neomediatech/self-hosted-runner:latest --- Update required: ✅ false
