@@ -63,6 +63,11 @@ on:
         required: false
         type: string
         default: "none"
+      only-image:
+        description: 'Process only this image tag (e.g. 8.5-apache). Empty or "all" = every image found'
+        required: false
+        type: string
+        default: "all"
 
     secrets:
       NOTIFY_CMD:
@@ -90,7 +95,7 @@ jobs:
   prepare-matrix:
     runs-on: [self-hosted]
     outputs:
-      filtered_matrix: ${{ steps.generate-matrix.outputs.matrix }}
+      filtered_matrix: ${{ steps.filter-matrix.outputs.matrix }}
       start-date: ${{ steps.vars.outputs.start-date }}
     steps:
       # Checkout del repository chiamante
@@ -106,12 +111,34 @@ jobs:
         id: generate-matrix
         uses: Neomediatech/gh-workflows/.github/actions/discover-dockerfiles@main
 
+      # Se only-image e' valorizzato (e diverso da "all") tiene nella matrice solo il tag richiesto.
+      # Il tag e' quello dell'immagine: <version> oppure <version>-<type> (es. 8.5-apache)
+      - name: Filter matrix by only-image
+        id: filter-matrix
+        env:
+          ONLY_IMAGE: ${{ inputs.only-image }}
+          FULL_MATRIX: ${{ steps.generate-matrix.outputs.matrix }}
+        run: |
+          ONLY="$(echo "$ONLY_IMAGE" | xargs)"
+          if [[ -z "$ONLY" || "$ONLY" == "all" ]]; then
+            MATRIX="$FULL_MATRIX"
+          else
+            MATRIX="$(echo "$FULL_MATRIX" | jq -c --arg o "$ONLY" \
+              'map(select((.version + (if (.type == "" or .type == ".") then "" else "-" + .type end)) == $o))')"
+            if [[ "$(echo "$MATRIX" | jq 'length')" == "0" ]]; then
+              echo "::error::only-image '$ONLY' non corrisponde a nessuna immagine. Disponibili: $(echo "$FULL_MATRIX" | jq -r 'map(.version + (if (.type == "" or .type == ".") then "" else "-" + .type end)) | join(", ")')"
+              exit 1
+            fi
+            echo "::notice::only-image: processo solo $ONLY"
+          fi
+          echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
+
       - name: Process Remote Action Outputs
         id: vars
         run: |
-          echo "Matrix: ${{ steps.generate-matrix.outputs.matrix }}"
+          echo "Matrix: ${{ steps.filter-matrix.outputs.matrix }}"
           echo "Repo lower: ${{ steps.generate-matrix.outputs.repo-lower }}"
-          echo "matrix=${{ steps.generate-matrix.outputs.matrix }}" >> "$GITHUB_OUTPUT"
+          echo "matrix=${{ steps.filter-matrix.outputs.matrix }}" >> "$GITHUB_OUTPUT"
           START_DATE="$(date)"
           echo "start-date=$START_DATE" >> "$GITHUB_OUTPUT"
 
