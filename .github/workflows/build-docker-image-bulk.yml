@@ -40,6 +40,11 @@ on:
         required: false
         type: string
         default: "none"
+      only-image:
+        description: 'Process only this image tag (e.g. 8.5-apache). Empty or "all" = every image found'
+        required: false
+        type: string
+        default: "all"
 
     secrets:
       NOTIFY_CMD:
@@ -162,3 +167,4 @@ jobs:
       package-to-check: ${{ inputs.package-to-check }}
       skip-type-from-base-image: ${{ inputs.skip-type-from-base-image }}
       image-type: ${{ inputs.image-type }}
+      only-image: ${{ inputs.only-image }}
